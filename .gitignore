@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Relatórios
+relatorio_emails_*.json
+log_execucoes.txt
+
+# Credenciais (NUNCA commitar!)
+.env
+*.env
+executar_diariamente.bat
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

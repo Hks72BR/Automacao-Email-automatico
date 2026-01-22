@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  birthday-emailer:
+    build: .
+    environment:
+      - SMTP_SERVER=smtp.gmail.com
+      - SMTP_PORT=587
+      - EMAIL_SENDER=${EMAIL_SENDER}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
+    volumes:
+      - ./relatorios:/app/relatorios
+
+# Para executar:
+# docker-compose up

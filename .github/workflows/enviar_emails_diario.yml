@@ -1,0 +1,43 @@
+name: Enviar E-mails de Aniversário
+
+on:
+  # Executa todos os dias às 8h da manhã (horário UTC)
+  schedule:
+    - cron: '0 8 * * *'  # 8h UTC = 5h Brasília (UTC-3)
+  
+  # Permite execução manual
+  workflow_dispatch:
+
+jobs:
+  enviar-emails:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout código
+      uses: actions/checkout@v4
+    
+    - name: Configurar Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    
+    - name: Instalar dependências
+      run: |
+        pip install -r requirements.txt
+    
+    - name: Enviar e-mails para aniversariantes
+      env:
+        SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+        SMTP_PORT: ${{ secrets.SMTP_PORT }}
+        EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+        EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+      run: |
+        python enviar_emails_automatico.py
+    
+    - name: Upload relatório
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: relatorio-envios
+        path: relatorio_emails_*.json
+        retention-days: 30
